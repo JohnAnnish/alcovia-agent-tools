@@ -1,58 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 204" width="960" height="204" role="img" aria-labelledby="title desc">
-  <title id="title">How an Alcovia tool call works</title>
-  <desc id="desc">A client sends JSON to Express. Zod validates the request and the service checks access. Tool handlers read original records. Successful actions update a separate log that session lookups read. The client receives data or a refusal.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="268" viewBox="0 0 940 268" role="img" aria-labelledby="title description">
+  <title id="title">How a parent moves session S005</title>
+  <desc id="description">The playground sends a reschedule request. Express routes it to the tool registry. The service validates the arguments, determines which students the parent can access and checks the booking against both calendars. The original session file stays unchanged. Only successful moves reach the action log.</desc>
+  <style>
+    text { font: 17px Arial, sans-serif; fill: #232a36 }
+    .file { font: bold 17px Consolas, 'Liberation Mono', monospace }
+    .note { font: 18px 'Segoe Print', 'Chalkboard SE', 'Comic Sans MS', cursive; fill: #2356ad }
+    .ink, .pen { fill: none; stroke: #303947; stroke-width: 1.85; stroke-linejoin: round; stroke-linecap: round }
+    .pen { stroke: #2356ad }
+  </style>
   <defs>
-    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
-      <circle cx="8" cy="8" r=".85" fill="#344568"/>
+    <pattern id="paper" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r=".8" fill="#d6d7d2"/>
     </pattern>
-    <marker id="arrow" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="8" markerHeight="9" orient="auto-start-reverse">
-      <path d="M1 1 7 5 1 9" fill="none" stroke="#9db9ff" stroke-width="1.7"/>
-    </marker>
-    <style>
-      text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#f5f8ff;font-size:17px;font-weight:600}
-      .small{fill:#bbcae5;font-size:15px;font-weight:400}
-      .wire{fill:none;stroke:#9db9ff;stroke-width:1.65;marker-end:url(#arrow)}
-      .icon{stroke:#a5c4ff;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
-      .box{fill:#1b2a46;stroke:#3c5178;stroke-width:1.2}
-    </style>
   </defs>
-  <rect width="960" height="204" rx="16" fill="#101a30"/>
-  <rect width="960" height="204" rx="16" fill="url(#grid)" opacity=".65"/>
-  <g class="box">
-    <rect x="24" y="31" width="168" height="111" rx="12"/>
-    <rect x="238" y="31" width="194" height="111" rx="12"/>
-    <rect x="478" y="31" width="184" height="111" rx="12" fill="#223574" stroke="#637ff2"/>
-    <rect x="728" y="19" width="208" height="73" rx="12"/>
-    <rect x="728" y="112" width="208" height="73" rx="12" fill="#12383e" stroke="#29766e"/>
-  </g>
-  <g class="wire">
-    <path d="M193 86H232"/>
-    <path d="M433 86H472"/>
-    <path d="M728 55H668"/>
-    <path d="M668 121H688Q695 121 695 128V142Q695 149 702 149H722" marker-start="url(#arrow)"/>
-    <path d="M570 143V166Q570 173 563 173H435M235 173H115Q108 173 108 166V148" stroke-dasharray="5 4"/>
-  </g>
-  <g class="icon">
-    <rect x="94" y="50" width="28" height="21" rx="3"/>
-    <path d="M94 56h28M99 61l3 3-3 3M107 67h6"/>
-    <path d="M335 47l12 5v7q0 10-12 16-12-6-12-16v-7zM329 60l4 4 8-9"/>
-    <path d="M557 53h26m-26 8h26m-26 8h26"/>
-    <g fill="#223574"><circle cx="565" cy="53" r="3"/><circle cx="576" cy="61" r="3"/><circle cx="568" cy="69" r="3"/></g>
-    <ellipse cx="755" cy="48" rx="11" ry="4"/>
-    <path d="M744 48v16c0 6 22 6 22 0V48m-22 8c0 6 22 6 22 0"/>
-    <path stroke="#6ae5c2" d="M745 137h20v23h-20zM750 143h10m-10 6h10m-10 6h5"/>
+  <rect width="940" height="268" fill="#fffef9"/>
+  <rect width="940" height="268" fill="url(#paper)"/>
+
+  <!-- One concrete request, from left to right. -->
+  <text x="30" y="36" class="file">POST /tools/reschedule_session</text>
+  <path class="pen" d="M31 43Q168 40 332 44"/>
+  <text class="note" x="624" y="39" transform="rotate(-1 624 39)">P014 moves S005 to 28 Dec.</text>
+  <g class="ink">
+    <path d="M29 68Q106 66 216 68L215 146Q128 144 30 147Q28 116 29 68Z"/>
+    <path d="M225 106Q251 105 277 107m-11-7 11 7-11 6"/>
+    <path d="M287 67Q433 69 558 66L559 145Q440 148 288 145L287 67Z"/>
+    <path d="M569 107Q596 108 622 106m-12-6 12 6-11 7"/>
+    <path d="M633 68Q774 65 909 67Q911 109 909 146Q782 144 634 147L633 68Z"/>
   </g>
   <g text-anchor="middle">
-    <text x="108" y="98">API client</text>
-    <text x="108" y="121" class="small">Playground or app</text>
-    <text x="335" y="98">Express + Zod</text>
-    <text x="335" y="121" class="small">Input and access checks</text>
-    <text x="570" y="98">Tool handlers</text>
-    <text x="570" y="121" class="small">5 reads · 3 actions</text>
-    <text x="335" y="178" class="small">JSON result or refusal</text>
+    <text x="122" y="99" class="file">app.ts</text>
+    <text x="122" y="126">Route the request</text>
+    <text x="423" y="99" class="file">tools.ts + domain.ts</text>
+    <text x="423" y="126">Validate input and access</text>
+    <text x="771" y="99" class="file">sessions.ts</text>
+    <text x="771" y="126">Check both calendars</text>
   </g>
-  <text x="781" y="51">Original data</text>
-  <text x="781" y="73" class="small">Read-only JSON</text>
-  <text x="781" y="144">Action log</text>
-  <text x="781" y="166" class="small">File or private Blob</text>
+
+  <!-- The original booking is read-only. A successful move adds one event. -->
+  <path class="ink" d="M421 209Q420 179 442 180L657 181Q683 181 682 155m-7 11 7-11 7 10"/>
+  <path class="ink" d="M837 155Q839 186 837 210m-7-11 7 11 7-12"/>
+  <text x="348" y="235" class="file">sessions.json</text>
+  <text x="692" y="235" class="file">actions_log.jsonl</text>
+  <g class="pen">
+    <path d="M36 236Q115 238 185 233"/>
+    <path d="M206 219Q279 198 337 222m-8-10 8 10-13 3"/>
+  </g>
+  <text x="34" y="224" class="note" transform="rotate(-1 34 224)">Original booking</text>
+  <text x="633" y="201" class="note" transform="rotate(-1 633 201)">Log approved moves</text>
 </svg>

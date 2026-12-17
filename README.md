@@ -13,7 +13,7 @@
 
 **Can a parent move a mentoring session to Monday evening?** The API verifies the family relationship, checks both the student’s and mentor’s calendars, then records the change or explains why it declined.
 
-[![Architecture of the Alcovia API. The client sends a request through validation and access checks to eight tools. They read original records and keep changes in a separate action log.](docs/architecture.svg)](docs/architecture.md)
+[![Rescheduling S005. The API checks access and both calendars, reads the original session and logs the approved move separately.](docs/architecture.svg)](docs/architecture.md)
 
 ## Try it live
 

@@ -4,7 +4,7 @@
 
 An assistant can suggest a tool and supply arguments. The service decides which records the caller may see and whether a requested change can go ahead. The playground lets you try that same HTTP interface without an AI model, credentials or a database.
 
-![Request flow from the client through Express, Zod and the tool handlers to read-only records and a separate action log.](architecture.svg)
+![Rescheduling S005 through app.ts, tools.ts, domain.ts and sessions.ts. The original booking stays in sessions.json and the new time goes into the action log.](architecture.svg)
 
 ## Follow one booking from request to response
 
