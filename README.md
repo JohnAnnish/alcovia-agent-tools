@@ -4,7 +4,7 @@
 
 **[Live API playground](https://alcovia-agent-tools.vercel.app) · [Tool schemas](https://alcovia-agent-tools.vercel.app/tools) · [Sample requests](data/sample_calls.json)**
 
-Eight TypeScript tools for the [Alcovia take-home](https://github.com/gaurav-alcovia/sde-intern-take-home/blob/main/ASSIGNMENT.md). In the playground, choose **Reschedule session → Run request → View sessions** to see S005 move. Try **List sessions → Unrelated parent** to see a refusal.
+Eight TypeScript tools for the [Alcovia take-home](https://github.com/gaurav-alcovia/sde-intern-take-home/blob/main/ASSIGNMENT.md). Choose a tool and example, then select **Run request**. Try **Reschedule session** to move S005. Select **View sessions** and run the new request to verify the change. Try **List sessions → Unrelated parent → Run request** to see a refusal.
 
 ### Run and verify
 

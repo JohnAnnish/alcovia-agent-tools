@@ -53,6 +53,7 @@ function clearResponse(message) {
   delete el('outcome').dataset.kind
   el('timing').textContent = ''
   el('result').textContent = message
+  el('result').scrollTop = el('result').scrollLeft = 0
   el('follow').hidden = true
   lastResult = ''
 }
@@ -61,7 +62,7 @@ function edit() {
   revision++
   paint(el('highlight'), el('payload').value)
   reflectScroll()
-  clearResponse('Run the request to see its response.')
+  clearResponse('Select “Run request” to see the response here.')
 }
 
 function selectTool(name, index = 0, custom) {
@@ -78,7 +79,6 @@ function selectTool(name, index = 0, custom) {
   el('payload').scrollLeft = el('payload').scrollTop = 0
   el('hint').textContent = presets[index].hint
   edit()
-  if (!writes.has(name) && !busy) run()
 }
 
 function lock(state) {
@@ -90,6 +90,9 @@ function lock(state) {
 
 async function run() {
   if (busy) return
+  if (matchMedia('(max-width: 710px)').matches) {
+    el('result').closest('.response').scrollIntoView({ block: 'nearest' })
+  }
   const body = el('payload').value
   try { JSON.parse(body) }
   catch { clearResponse('Invalid JSON. Check the quotes and commas.'); return }
@@ -107,7 +110,7 @@ async function run() {
     el('outcome').dataset.kind = result.ok ? 'pass' : 'stop'
     el('timing').textContent = Math.round(performance.now() - start) + ' ms'
     el('follow').hidden = !(result.ok && selected === 'reschedule_session')
-    if (matchMedia('(max-width: 495px)').matches && writes.has(selected)) el('run').scrollIntoView({block:'center'})
+
   } catch {
     clearResponse('Could not read the API response. Check connectivity and verify the current state before retrying.')
   } finally { lock(false) }
@@ -143,7 +146,8 @@ el('follow').onclick = () => {
   const student_id = JSON.parse(lastResult).data.session.student_id
   const {role,caller_id} = JSON.parse(el('payload').value)
   selectTool('list_sessions',3,{ caller_id,role,args:{ student_id,status:'upcoming' } })
-  el('hint').textContent = 'Check the updated session time in this list.'
+  el('hint').textContent = 'Select Run request to check the updated session time.'
+  el('run').focus()
 }
 document.addEventListener('keydown', event => {
   if ((event.ctrlKey || event.metaKey) && event.key === 'Enter' && !el('detail').open) run()
@@ -176,6 +180,7 @@ el('copy-in').onclick = () => copy(el('payload').value)
 el('copy-out').onclick = () => copy(lastResult)
 
 selectTool(selected)
+lock(false)
 fetch('/tools').then(r => r.json()).then(tools => {
   if (tools.length !== 8) throw new Error()
   catalog = tools
