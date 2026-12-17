@@ -37,6 +37,7 @@ test.each([
 test.each([
   ['past', '2026-12-01T17:30:00+05:30'],
   ['no offset', '2026-12-24T17:00:00'],
+  ['one minute short of notice', '2026-12-21T21:59:00+05:30'],
   ['invalid date', '2026-02-30T10:00:00Z'],
   ['same instant', '2026-12-29T11:00:00Z'],
   ['overlaps student S067', '2026-12-26T18:15:00+05:30'],
@@ -51,6 +52,11 @@ test.each([
   expect(JSON.stringify(refusal)).not.toMatch(/ST007|S040|S067/)
   expect(t.history()).toEqual([])
   expect(await sessions('ST014')).toEqual(before)
+})
+
+test('exactly twelve hours is enough notice for both the new slot and another change', async () => {
+  expect((await move('2026-12-21T22:00:00+05:30')).ok).toBe(true)
+  expect((await move('2026-12-23T18:00:00+05:30')).ok).toBe(true)
 })
 
 test('adjacent slots do not overlap', async () => {

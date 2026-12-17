@@ -52,7 +52,9 @@ test('all canonical questions resolve to the latest visible version', async () =
 test.each([
   ['REFUND please', 'F018'], ['can I postpone my meeting?', 'F017'], ['mentor session length', 'F004'],
   ['winter holiday dates', 'F016'], ['pay using UPI?', 'F014'], ['sibling discount', 'F015'],
-  ['How to switch mentor?', 'F010'], ['WhatsApp support hours', 'F022'], ['student privacy', 'F019']
+  ['How to switch mentor?', 'F010'], ['WhatsApp support hours', 'F022'], ['student privacy', 'F019'],
+  ['Can I change my session timing?', 'F017'], ['How long do I have to get a refund?', 'F018'],
+  ['Can my second child get a discount?', 'F015'], ['What is Alcovia?', 'F001']
 ])('ranks %s first', async (query, id) => {
   expect((await search(query))[0].faq_id).toBe(id)
 })
@@ -60,8 +62,13 @@ test.each([
 test.each(['ST003','P003'])('internal answers stay hidden from %s', async id => {
   expect(await search('retention discount', id)).toEqual([])
   expect(await search('escalation SLA', id)).toEqual([])
+  expect(await search('How much discount can a coach offer?', id)).toEqual([])
 })
 
-test.each(['World Cup', '???', 'what colour is my mentor’s car?'])('no unsupported answer for %s', async query => {
+test('a coach can find the internal discount policy using ordinary wording', async () => {
+  expect((await search('What discount can a coach offer?', 'C02'))[0].faq_id).toBe('F020')
+})
+
+test.each(['World Cup', '???', 'what colour is my mentor’s car?', 'how long is a football match?', 'can I change my password?'])('no unsupported answer for %s', async query => {
   expect(await search(query)).toEqual([])
 })

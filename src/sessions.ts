@@ -1,6 +1,6 @@
 import { DateTime } from 'luxon'
 import records from '../data/sessions.json' with { type: 'json' }
-import { deny, invalid, now, Refusal, zone, type Access, type Event } from './domain.js'
+import { deny, invalid, now, zone, type Access, type Event } from './domain.js'
 
 type Session = typeof records[number]
 const originals = [...new Map(records.map(s => [s.session_id, s])).values()]
@@ -53,6 +53,7 @@ export function reschedule(access: Access, sessionId: string, requested: string,
   const proposed = DateTime.fromISO(requested, { zone })
   const start = proposed.toMillis()
   if (!proposed.isValid || start <= now.toMillis()) invalid('Choose a valid future time with a UTC offset.')
+  if (start < earliest) invalid('Choose a new time at least 12 hours from now.')
   if (start === instant(session)) invalid('Select a different start time.')
   const finish = start + session.duration_min * 60_000
   if (start < winterEnd && finish > winterStart) invalid('No sessions during winter break, 30 Dec through 3 Jan IST.')
@@ -65,7 +66,7 @@ export function reschedule(access: Access, sessionId: string, requested: string,
     other.status === 'scheduled' &&
     (other.student_id === session.student_id || other.mentor_id === session.mentor_id) &&
     start < end(other) && finish > instant(other))
-  if (conflict) throw new Refusal('invalid_request', 'This slot is unavailable. Ask for another time.')
+  if (conflict) invalid('This slot is unavailable. Ask for another time.')
 
   const new_datetime = proposed.toISO({ suppressMilliseconds: true })!
   return {

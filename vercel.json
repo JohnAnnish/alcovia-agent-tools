@@ -13,6 +13,9 @@
   "rewrites": [
     { "source": "/tools", "destination": "/api" },
     { "source": "/tools/:name", "destination": "/api" },
-    { "source": "/reset", "destination": "/api" }
+    { "source": "/reset", "destination": "/api" },
+    { "source": "/data/:path*", "destination": "/api" },
+    { "source": "/src/:path*", "destination": "/api" },
+    { "source": "/actions_log.jsonl", "destination": "/api" }
   ]
 }
