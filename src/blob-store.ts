@@ -15,7 +15,8 @@ async function update(space: string, operation?: Operation): Promise<object> {
     if (result && !result.event) return result.data
     const next = result ? history + JSON.stringify(result.event) + '\n' : ''
     try {
-      await put(key, next, {
+      // The Blob SDK rejects an empty string. A zero-byte object is a valid empty journal.
+      await put(key, next || Buffer.alloc(0), {
         ...options, allowOverwrite: Boolean(current), ifMatch: current?.blob.etag,
         ...(space ? { ttlDays: 1 } : {})
       })

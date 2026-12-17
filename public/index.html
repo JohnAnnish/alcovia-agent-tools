@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tool playground · Alcovia</title>
+  <meta name="description" content="Explore eight live student guidance APIs. Try a permitted request, verify a refusal or reschedule a synthetic mentoring session.">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/playground.js" type="module"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <div class="brand"><img width="33" height="33" alt="" src="/mark.svg">Alcovia</div>
+    <span class="subbrand">Developer tools</span>
+    <nav aria-label="Project resources">
+      <a href="/tools" target="_blank" rel="noopener"><i data-icon="braces"></i> API schema</a>
+      <a href="https://github.com/JohnAnnish/alcovia-agent-tools" target="_blank" rel="noopener"><i data-icon="github"></i> GitHub<i data-icon="external"></i></a>
+    </nav>
+  </div></header>
+  <main class="wrap">
+    <section class="intro">
+      <svg id="wave" aria-hidden="true" viewBox="0 0 620 156" fill="none"></svg>
+      <h1>Tool playground</h1>
+      <p>Explore the eight tools behind Alcovia’s student guidance assistant.</p>
+    </section>
+    <div class="workspace">
+      <aside>
+        <div class="mobile-picker"><label for="picker">Tool</label><select id="picker"></select></div>
+        <div id="menu" aria-label="Tools"></div>
+        <div class="connection" role="status"><span class="signal"></span><span id="status">Connecting</span></div>
+      </aside>
+      <div class="work">
+        <div class="route">
+          <div class="path"><span class="method">POST</span><code id="path"></code></div>
+          <button id="run" class="primary" disabled><i data-icon="play"></i>Run request<kbd>Ctrl ↵</kbd></button>
+        </div>
+        <div class="toolbar">
+          <div class="preset">
+            <label for="example">Example</label>
+            <span class="selectwrap"><select id="example"></select><i data-icon="down"></i></span>
+          </div>
+          <button class="plain" id="docs"><i data-icon="book"></i>Tool details</button>
+        </div>
+        <div class="panes">
+          <section class="request pane">
+            <div class="paneheader">
+              <label for="payload">Request</label><span class="minor">JSON</span>
+              <button id="format" class="icon" aria-label="Format JSON" title="Format JSON"><i data-icon="align"></i></button>
+              <button id="copy-in" class="icon" aria-label="Copy request" title="Copy request"><i data-icon="copy"></i></button>
+            </div>
+            <div class="editor">
+              <pre id="highlight" aria-hidden="true"></pre>
+              <textarea id="payload" wrap="off" aria-label="JSON request body" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+            </div>
+          </section>
+          <section class="response pane">
+            <div class="paneheader">
+              <h2>Response</h2><span id="outcome" role="status"></span><span id="timing"></span>
+              <button id="copy-out" class="icon" aria-label="Copy response" title="Copy response"><i data-icon="copy"></i></button>
+            </div>
+            <pre id="result" tabindex="0" aria-label="Response body"></pre>
+          </section>
+        </div>
+        <div class="note">
+          <div><i data-icon="shield"></i><span id="hint"></span></div>
+          <button id="follow" class="plain" hidden>View sessions <i data-icon="right"></i></button>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <div><i data-icon="clock"></i>Test clock <strong>21 Dec 2026 · 10:00 IST</strong></div>
+      <div class="resetrow">Synthetic data only <span class="dot"></span><button class="plain" id="reset"><i data-icon="reset"></i>Reset demo</button></div>
+    </footer>
+  </main>
+  <dialog id="detail" aria-labelledby="dialog-title">
+    <div class="route"><h2 id="dialog-title"></h2><button class="icon" id="close" aria-label="Close details"><i data-icon="close"></i></button></div>
+    <p id="description"></p>
+    <h3>Argument schema</h3>
+    <pre id="schema"></pre>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
