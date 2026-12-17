@@ -1,0 +1,8 @@
+tests/
+.github/
+actions_log.jsonl
+.sandboxes/
+coverage/
+*.log
+.env*
+README.md

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/tools", "destination": "/api" },
+    { "source": "/tools/:name", "destination": "/api" },
+    { "source": "/reset", "destination": "/api" }
+  ]
+}
