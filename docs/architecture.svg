@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 204" width="960" height="204" role="img" aria-labelledby="title desc">
+  <title id="title">How an Alcovia tool call works</title>
+  <desc id="desc">A client sends JSON to Express. Zod validates the request and the service checks access. Tool handlers read original records. Successful actions update a separate log that session lookups read. The client receives data or a refusal.</desc>
+  <defs>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r=".85" fill="#344568"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="8" markerHeight="9" orient="auto-start-reverse">
+      <path d="M1 1 7 5 1 9" fill="none" stroke="#9db9ff" stroke-width="1.7"/>
+    </marker>
+    <style>
+      text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#f5f8ff;font-size:17px;font-weight:600}
+      .small{fill:#bbcae5;font-size:15px;font-weight:400}
+      .wire{fill:none;stroke:#9db9ff;stroke-width:1.65;marker-end:url(#arrow)}
+      .icon{stroke:#a5c4ff;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .box{fill:#1b2a46;stroke:#3c5178;stroke-width:1.2}
+    </style>
+  </defs>
+  <rect width="960" height="204" rx="16" fill="#101a30"/>
+  <rect width="960" height="204" rx="16" fill="url(#grid)" opacity=".65"/>
+  <g class="box">
+    <rect x="24" y="31" width="168" height="111" rx="12"/>
+    <rect x="238" y="31" width="194" height="111" rx="12"/>
+    <rect x="478" y="31" width="184" height="111" rx="12" fill="#223574" stroke="#637ff2"/>
+    <rect x="728" y="19" width="208" height="73" rx="12"/>
+    <rect x="728" y="112" width="208" height="73" rx="12" fill="#12383e" stroke="#29766e"/>
+  </g>
+  <g class="wire">
+    <path d="M193 86H232"/>
+    <path d="M433 86H472"/>
+    <path d="M728 55H668"/>
+    <path d="M668 121H688Q695 121 695 128V142Q695 149 702 149H722" marker-start="url(#arrow)"/>
+    <path d="M570 143V166Q570 173 563 173H435M235 173H115Q108 173 108 166V148" stroke-dasharray="5 4"/>
+  </g>
+  <g class="icon">
+    <rect x="94" y="50" width="28" height="21" rx="3"/>
+    <path d="M94 56h28M99 61l3 3-3 3M107 67h6"/>
+    <path d="M335 47l12 5v7q0 10-12 16-12-6-12-16v-7zM329 60l4 4 8-9"/>
+    <path d="M557 53h26m-26 8h26m-26 8h26"/>
+    <g fill="#223574"><circle cx="565" cy="53" r="3"/><circle cx="576" cy="61" r="3"/><circle cx="568" cy="69" r="3"/></g>
+    <ellipse cx="755" cy="48" rx="11" ry="4"/>
+    <path d="M744 48v16c0 6 22 6 22 0V48m-22 8c0 6 22 6 22 0"/>
+    <path stroke="#6ae5c2" d="M745 137h20v23h-20zM750 143h10m-10 6h10m-10 6h5"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="108" y="98">API client</text>
+    <text x="108" y="121" class="small">Playground or app</text>
+    <text x="335" y="98">Express + Zod</text>
+    <text x="335" y="121" class="small">Input and access checks</text>
+    <text x="570" y="98">Tool handlers</text>
+    <text x="570" y="121" class="small">5 reads · 3 actions</text>
+    <text x="335" y="178" class="small">JSON result or refusal</text>
+  </g>
+  <text x="781" y="51">Original data</text>
+  <text x="781" y="73" class="small">Read-only JSON</text>
+  <text x="781" y="144">Action log</text>
+  <text x="781" y="166" class="small">File or private Blob</text>
+</svg>

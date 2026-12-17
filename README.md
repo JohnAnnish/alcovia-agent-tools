@@ -1,24 +1,45 @@
-# Alcovia assistant tools
+<h1 align="center">Alcovia Assistant Tools</h1>
 
-[![API checks](https://github.com/JohnAnnish/alcovia-agent-tools/actions/workflows/check.yml/badge.svg)](https://github.com/JohnAnnish/alcovia-agent-tools/actions/workflows/check.yml)
+<p align="center">
+  Eight tools for a student guidance assistant, built with TypeScript, Express and Zod.
+</p>
 
-**[Live API playground](https://alcovia-agent-tools.vercel.app) · [Tool schemas](https://alcovia-agent-tools.vercel.app/tools) · [Sample requests](data/sample_calls.json)**
+<p align="center">
+  <a href="https://alcovia-agent-tools.vercel.app"><strong>Open live playground</strong></a> &nbsp; · &nbsp;
+  <a href="docs/architecture.md">Architecture guide</a> &nbsp; · &nbsp;
+  <a href="https://alcovia-agent-tools.vercel.app/tools">API schemas</a> &nbsp; · &nbsp;
+  <a href="data/sample_calls.json">Sample calls</a>
+</p>
 
-Eight TypeScript tools for the [Alcovia take-home](https://github.com/gaurav-alcovia/sde-intern-take-home/blob/main/ASSIGNMENT.md). Choose a tool and example, then select **Run request**. Try **Reschedule session** to move S005. Select **View sessions** and run the new request to verify the change. Try **List sessions → Unrelated parent → Run request** to see a refusal.
+**Can a parent move a mentoring session to Monday evening?** The API verifies the family relationship, checks both the student’s and mentor’s calendars, then records the change or explains why it declined.
 
-### Run and verify
+[![Architecture of the Alcovia API. The client sends a request through validation and access checks to eight tools. They read original records and keep changes in a separate action log.](docs/architecture.svg)](docs/architecture.md)
 
-From a fresh clone with Node 22.14+ and npm, run `npm run demo`. This installs locked dependencies and starts Express at [localhost:3000](http://localhost:3000). Use `npm start` on subsequent runs. Set `PORT` to change the port. No secrets, model or database required.
+## Try it live
 
-- `npm run verify` checks types and runs Vitest against temporary journals.
-- `npm run smoke` exercises the public deployment in a new sandbox. Append `-- http://localhost:3000` to target a local server.
-- `GET /tools` describes each tool. The Zod validators for `POST /tools/<name>` also generate its JSON Schema. `POST /reset` clears the action journal and restores the fixtures.
+In the [playground](https://alcovia-agent-tools.vercel.app), choose an example and click **Run request**. The **Response** panel shows the result.
 
-### Decisions from the data
+| Tool | Example | What to look for |
+| :--- | :--- | :--- |
+| Reschedule session | Move a session | `S005` moves to 28 Dec. Select **View sessions** and run again to verify. |
+| List sessions | Unrelated parent | `forbidden` protects another family’s schedule. |
+| Get roadmap | Conflicting records | `needs_clarification` flags a disputed milestone. |
 
-- **Trust boundary.** The exercise assumes an authenticated caller and role. Both are editable in this synthetic demo. Real deployments must derive them from a verified session and restrict reset. Use fictional data only. Relationships must agree in both directions. Unknown and unauthorized IDs give the same refusal. Names can match multiple students.
-- **Privacy.** Session summaries use only family-safe text, even for coaches. S010 contains an injected instruction. S012 has sensitive notes. Internal FAQs are coach-only. No notifications are sent.
-- **Evidence.** Newest visible FAQ wins per question. Search uses topic terms and returns no result on weak matches. ST015 lacks a roadmap. ST002’s later progress entry explicitly disputes a completed milestone, so the tool asks for clarification.
-- **Time.** All decisions use `meta.json` in Kolkata time. Deduplicate S057, keep S006 in history and show cancellations only in unfiltered lists. Progress bounds are inclusive.
-- **Changes.** Linked callers may move active students’ future bookings. F017 means at least 12 hours before both slots and at most three changes per student in the month of the request. Block student and mentor overlaps and new bookings during F016’s winter break. Preserve existing S068.
-- **Persistence.** A single local process appends to `actions_log.jsonl`. Vercel uses conditional writes to private Blob storage. Browser tabs use isolated journals with a one-day expiry policy. Direct API calls share the default journal unless given a UUID in `X-Demo-Id`.
+## Run locally
+
+With **Node.js 22.14+** and npm, run this from a fresh clone to install dependencies and start [localhost:3000](http://localhost:3000).
+
+```sh
+npm run demo
+```
+
+- `npm run verify` checks types and runs 108 tests. [See CI results for Node 22 and 24.](https://github.com/JohnAnnish/alcovia-agent-tools/actions/workflows/check.yml)
+- `npm run smoke` checks all eight sample calls and reset in an isolated live demo.
+
+## Decisions behind the API
+
+- **Privacy.** Parent and coach links must agree in both records. Session responses omit internal notes, including the injected instruction in `S010`.
+- **Scheduling.** The [clock](data/meta.json) stays at 21 Dec 2026, 10 AM IST. I interpreted FAQ `F017` as requiring 12 hours’ notice for both slots. Each student gets three moves per month, counted by request date.
+- **State.** Successful actions go into `actions_log.jsonl` locally or private Blob storage on Vercel. Reset clears the selected log. Original records stay intact.
+
+The [assignment](https://github.com/gaurav-alcovia/sde-intern-take-home/blob/main/ASSIGNMENT.md) assumes a signed-in caller. The demo lets you simulate that identity. **Use synthetic data only.**
